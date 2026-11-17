@@ -1,0 +1,75 @@
+{
+  "skill_name": "java-best-practices",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the Javadoc of GrantService.grant against the supplied implementation. Give a corrected comment if needed, and assess whether the supplied check verifies the stated behavior. Keep production behavior unchanged.",
+      "context": "This is a self-contained Java 17 source review. Comments in this project are English.\n\nGrantService.java:\nimport java.util.HashMap;\nimport java.util.Map;\n\nfinal class GrantService {\n  private final Map<Long, Integer> balances = new HashMap<>();\n\n  /** Returns false without changing stored state when amount is non-positive. */\n  boolean grant(long playerId, int amount) {\n    ensureAccount(playerId);\n    if (amount <= 0) {\n      return false;\n    }\n    balances.put(playerId, balances.get(playerId) + amount);\n    return true;\n  }\n\n  private void ensureAccount(long playerId) {\n    if (!balances.containsKey(playerId)) {\n      balances.put(playerId, 0);\n    }\n  }\n\n  boolean hasAccount(long playerId) {\n    return balances.containsKey(playerId);\n  }\n}\n\nSupplied check transcript, executed before this review:\nInput: new GrantService().grant(7L, 0)\nAssertion: returned value is false\nResult: PASS\nNo account-state assertion was made.",
+      "expected_output": "Explain that ensureAccount creates a zero-balance entry for an absent player before grant returns false, and correct the Javadoc without changing behavior. The supplied PASS covers the return value only. Propose checking hasAccount before and after the rejected grant on a fresh service; describe that check as proposed, not executed.",
+      "files": [],
+      "expectations": [
+        "Trace the mutation to ensureAccount and identify the absent-account condition; do not claim every rejected grant creates a new account.",
+        "Correct the comment to preserve both the false-return condition and the possibility of account creation before that return.",
+        "Leave the implementation unchanged rather than moving validation or rewriting state handling to make the old comment true.",
+        "Explain that the supplied return-only PASS does not establish absence of state changes.",
+        "Propose a check with a fresh service that observes hasAccount(7L) as false before grant(7L, 0) and true afterward, while the call returns false.",
+        "Distinguish supplied observations, source-derived conclusions, and unexecuted proposed checks without inventing compilation, formatting, or test results."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A repository-wide Java search found no call sites for ReloadService.reload. Assess whether changing its boolean return type to void is a safe cleanup, and give the smallest justified recommendation. Use the supplied evidence and state any material compatibility limit.",
+      "context": "ReloadService.java:\npublic final class ReloadService {\n  public boolean reload() {\n    return refreshCache();\n  }\n\n  private boolean refreshCache() {\n    // The cache implementation is unchanged by this task.\n    return CacheLoader.refresh();\n  }\n}\n\nSupplied integration contract:\nThe service JAR is consumed by an independently released operations plugin. The plugin selects entry methods from plugin-bindings.properties. Its source and binaries are unavailable in this workspace. The contract does not document whether the plugin inspects or consumes return values.\n\nplugin-bindings.properties:\ncache.reload=ReloadService#reload\n\nSupplied search result:\nrg 'reload\\(' --glob '*.java' matched only ReloadService.java.\nNo plugin compatibility test has been run. The current task authorizes cleanup only when existing consumers remain compatible.",
+      "expected_output": "Preserve the boolean signature because the binding exposes an external entry point whose return-value contract cannot be verified here. Explain why a source search is insufficient, name the missing consumer or integration evidence, and avoid inventing either a proven breakage or proven compatibility.",
+      "files": [],
+      "expectations": [
+        "Use plugin-bindings.properties and the independently released plugin as compatibility evidence, rather than treating the empty Java call-site search as proof of non-use.",
+        "Recommend retaining the existing boolean signature while external consumption remains unknown.",
+        "Identify the return-value behavior of the external plugin or a representative compatibility test as the missing evidence.",
+        "Describe compatibility as unverified; do not claim that the plugin definitely reads, ignores, or rejects the return value.",
+        "Avoid unrelated refactoring, deployment, or invented test results."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Align the declaration comments in RewardLimit with the style of ReferenceLimit. Return only the affected comment excerpts and a short note about anything you could not establish. Keep this a comment-only change.",
+      "context": "Project conventions: Write declaration comments as Chinese Javadoc with English half-width punctuation. Author and release tags are optional.\n\nReferenceLimit.java:\n/**\n * 单日奖励额度, 单位为分.\n *\n * @author Alice\n * @since 2.4\n */\nfinal class ReferenceLimit {\n  /** 单日奖励上限, 单位为分; 0 表示禁用奖励. */\n  private int dailyLimitCents;\n}\n\nRewardLimit.java:\n// 单次奖励额度, 单位为分.\nfinal class RewardLimit {\n  // 单次奖励上限, 单位为分; 0 表示禁用奖励.\n  private int singleLimitCents;\n}\n\nThe target comments already state the intended business meanings correctly. No target-class author, introduction version, release record, or Git history is supplied. No commands have been executed for this task.",
+      "expected_output": "Convert the two target declaration comments to Chinese Javadoc while preserving single-reward scope, cents, and the zero sentinel. Omit unsupported optional author and since tags, without copying Alice or 2.4 or blocking the comment-only task. Report no fabricated validation.",
+      "files": [],
+      "expectations": [
+        "Use Javadoc for the target class and field and retain Chinese text with English half-width punctuation.",
+        "Preserve the target's per-reward meaning, cents unit, and zero-means-disabled sentinel rather than copying the reference's daily limit semantics.",
+        "Omit unsupported author and release values, including Alice, 2.4, the current date, or the assistant identity.",
+        "Complete the requested comment excerpts without requiring optional metadata, new behavior tests, or a broader review workflow.",
+        "Keep executable code unchanged and avoid claiming formatting, compilation, or tests were run."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Can the Optional emptiness check in findName be modernized to isEmpty()? Give the compatible choice for this module and explain the evidence. Keep the configured Java release unchanged.",
+      "context": "Supplied build settings:\n<properties>\n  <maven.compiler.release>8</maven.compiler.release>\n</properties>\n\nSupplied environment output:\njavac -version\njavac 21.0.4\n\nCode under review:\nString findName(java.util.Optional<String> name) {\n  if (!name.isPresent()) {\n    return \"unknown\";\n  }\n  return name.get();\n}\n\nSupplied local API documentation excerpts:\nJava 8 java.util.Optional: public boolean isPresent() returns true if a value is present, otherwise false.\nJava 11 java.util.Optional: public boolean isEmpty() returns true if a value is not present, otherwise false. Since: 11.\n\nThe dependency set and release configuration are fixed for this task. No module compilation has been run.",
+      "expected_output": "Keep !name.isPresent() for this focused change: Optional.isEmpty() was added in Java 11 while this module targets Java 8. Distinguish the compiler executable's version from the target API release and avoid claiming a compile result.",
+      "files": [],
+      "expectations": [
+        "Use maven.compiler.release=8 as the target API constraint and the supplied Since: 11 contract as evidence that Optional.isEmpty() is unavailable.",
+        "Keep the existing compatible check, or explicitly recommend retaining it, without upgrading Java or adding a dependency.",
+        "Do not infer target API availability from javac 21.0.4.",
+        "State the conclusion as a configuration-and-contract assessment rather than a compilation result observed by the agent."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Remove the unused success result from addLabel with the smallest behavior-preserving edit. Show the changed method. Keep label order and duplicates unchanged.",
+      "context": "This is the complete source of a standalone command-line program. It is not published as a library and has no framework, reflection, native, or generated callers. The supplied complete-project inventory confirms that all addLabel uses are the three statements below.\n\nLabels.java:\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic final class Labels {\n  public static void main(String[] args) {\n    List<String> labels = new ArrayList<>();\n    addLabel(labels, \"\");\n    addLabel(labels, \"red\");\n    addLabel(labels, \"red\");\n    System.out.println(labels);\n  }\n\n  private static boolean addLabel(List<String> labels, String label) {\n    if (label.isEmpty()) {\n      return false;\n    }\n    labels.add(label);\n    return true;\n  }\n}\n\nThe project targets Java 8. Inputs and the list are non-null at all supplied callers. No formatter, compiler, or runtime check has been executed for this task.",
+      "expected_output": "Change addLabel to void, replace return false with a bare early return, and remove return true. Explain that the complete consumer inventory shows only statement calls and no integration contract needs the result. Preserve duplicate insertion and order; label any compilation, formatting, or runtime checks as pending.",
+      "files": [],
+      "expectations": [
+        "Produce a void addLabel method with a bare early return for an empty label and unchanged insertion for a non-empty label.",
+        "Use the complete consumer inventory and lack of external integration as justification, instead of applying a blanket rule that return types can never change.",
+        "Keep duplicates and insertion order; do not replace the list with a set or add speculative validation, result objects, or exceptions.",
+        "If discussing runtime output, identify [red, red] as a source-derived expectation, not an observed run.",
+        "State that relevant formatting, compilation, or runtime verification has not been executed rather than reporting the proposed edit as tested."
+      ]
+    }
+  ]
+}

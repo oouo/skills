@@ -90,6 +90,11 @@ String[] fields = "item|count|".split(Pattern.quote("|"), -1); // ["item", "coun
 
 ## Resources and failures
 
+- Distinguish expected business outcomes, contract violations, and system failures before
+  choosing a result or exception. Handle routine outcomes with normal control flow; use the
+  project's conventions to signal failures through exceptions or explicit failure results.
+  Check who handles the failure and whether state has already changed. Place validation at
+  the appropriate boundary rather than repeating guarantees supplied by trusted callers.
 - Close owned `AutoCloseable` resources with try-with-resources. Leave borrowed resources with
   their owner. For ordinary `Lock` instances, call `unlock()` in `finally` after acquiring the lock.
 - Catch failures where the caller can recover, translate, or report them. Preserve causes and

@@ -32,13 +32,33 @@ Read the applicable repository instructions, nearby code, and target module's bu
 Check the compiler release or, where set separately, the source and target levels. Use those
 settings with the module's toolchain and runtime requirements to select APIs and language
 features. Keep the existing release and preview settings. Check unfamiliar APIs against
-documentation for that release. Preserve public API, serialization, framework, and nullability
-contracts.
+documentation for that release. Preserve established API, serialization, framework, and
+nullability contracts.
+
+### Establish evidence for behavior claims
+
+- For behavior changes and semantic comments, distinguish intended behavior from current behavior.
+  Derive expectations from the user's requirement or an established contract; inspect implementation
+  paths and observed checks to establish current behavior.
+- Support non-obvious claims, such as no side effects, idempotency, nullability, or thread safety,
+  with an inspected source location, relevant check, or version-specific contract. Trace applicable
+  normal, no-op, and failure paths through helpers, including state changes before a return or throw.
+  Treat names and existing comments as leads to verify.
+- When evidence is missing, narrow the claim or mark it unverified. Resolve uncertainties that
+  affect correctness before making a change that depends on them; continue independent work.
 
 ### Apply the rules that match the change
 
-Trace the changed code to the callers that rely on it. Read every section that applies, including
-when one expression involves several contracts (for example, decimal equality in a map key).
+For changes affecting behavior, signatures, or result use, trace relevant callers and check how
+return values affect application behavior.
+Retain return information required by that behavior or an established contract; otherwise simplify
+within the task scope. Verify compatibility from actual consumers and integration requirements,
+not visibility alone. If external consumers or reflective/framework entry points cannot be checked,
+preserve the existing contract and report the compatibility limit; an empty local search does not
+establish that a contract is unused.
+
+Read every reference section that applies, including when one expression involves several
+contracts (for example, decimal equality in a map key).
 
 - For decimal precision and equality, boxed values, bean names, enum metadata, null, or `Optional`,
   read [Values and API contracts](references/java-contracts.md#values-and-api-contracts).
@@ -49,7 +69,7 @@ when one expression involves several contracts (for example, decimal equality in
   read [Concurrency](references/java-contracts.md#concurrency).
 - For switches, text blocks, records, patterns, or sealed types,
   read [Language features](references/java-contracts.md#language-features).
-- For closing, unlocking, exception handling, interruption, or logging,
+- For failure signaling, exception handling, closing, unlocking, interruption, or logging,
   read [Resources and failures](references/java-contracts.md#resources-and-failures).
 
 ### Structure and document Java code
@@ -90,12 +110,23 @@ when one expression involves several contracts (for example, decimal equality in
 
 ### Verify and report
 
-- Inspect every added or modified comment in the diff: check its form, placement, business meaning,
-  and the project's language and punctuation rules. Check documentation separately from formatting
-  and compilation; successful tool checks do not establish that comments follow these rules.
-- For implementation changes, verify the affected caller contracts, such as null or empty results,
-  numeric precision, ownership, or framework mappings. Exercise the relevant boundary in a targeted
-  test or check. Run the module's relevant compilation, tests, and static checks. Report the change,
-  observed results, and any boundary or check left unverified, including formatting.
+- For behavior changes, choose a targeted check that distinguishes the required outcome from a
+  plausible wrong one. Check state changes and failure effects when relevant, as well as return
+  values. Use the independently established expectation above; copying the implementation into
+  an assertion does not validate its behavior. Run the relevant compilation, tests, and static checks.
+- Check new, edited, and affected existing comments against the inspected behavior and the project's
+  form, placement, language, and punctuation rules. For comment-only or formatting-only edits,
+  limit verification to those changes and required project checks; no full test workflow is needed.
+- Finish by accounting for each affected contract and semantic claim: it has supporting evidence
+  and an observed relevant check, or an explicit unverified boundary. For comments, source inspection
+  can be that check. Claim a runtime behavior was verified only when an executed check covered it;
+  formatting and compilation alone do not establish behavior.
+- Report the change, decisive evidence, actual check results, and remaining limits, including
+  unavailable formatting or tests. Keep this concise; no separate evidence report is required.
 - For review findings, give the location, failure condition, impact, and repair. Distinguish
   correctness defects from style violations. Report in the user's language.
+
+## Skill maintenance
+
+When changing this skill's behavior, use the isolated cases in [evals/README.md](evals/README.md).
+Keep evaluation prompts and grading criteria out of ordinary Java task context.
