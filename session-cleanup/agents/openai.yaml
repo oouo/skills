@@ -1,7 +1,7 @@
 interface:
   display_name: "Session Cleanup"
-  short_description: "Clean one task's temporary files only on explicit request"
-  default_prompt: "Use $session-cleanup to clean this task's disposable temporary files while preserving final outputs and backups."
+  short_description: "Remove session intermediates and keep final deliverables"
+  default_prompt: "Use $session-cleanup to remove this session's intermediate files and keep the final deliverables and the files they need."
 
 policy:
   allow_implicit_invocation: false

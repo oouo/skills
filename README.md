@@ -46,7 +46,7 @@ skills/
 | [`git-commit-push-zh`](git-commit-push-zh/) | Review changes, create Chinese commit messages, and optionally push or open a PR. |
 | [`github-trending-report`](github-trending-report/) | Produce daily or weekly GitHub Trending reports for console or Feishu. |
 | [`java-best-practices`](java-best-practices/) | Write and review Java with Google formatting, defensive coding, and project-compatible language features. |
-| [`session-cleanup`](session-cleanup/) | Clean one task's temporary files on explicit invocation, preserving outputs and backups. |
+| [`session-cleanup`](session-cleanup/) | On explicit invocation, remove session intermediates and keep usable final deliverables. |
 | [`social-video-archiver`](social-video-archiver/) | Archive authorized Douyin image posts plus Douyin, Xiaohongshu, and YouTube videos. |
 | [`video-to-cover-brief`](video-to-cover-brief/) | Build source-frame-first Douyin covers with an approved original-illustration fallback, deterministic Chinese typography, and staged release QA. |
 
