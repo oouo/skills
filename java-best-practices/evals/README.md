@@ -1,7 +1,7 @@
 # Java behavior evaluations
 
-Use these cases when changing the skill's evidence requirements or completion criteria.
-Keep them out of ordinary Java task context.
+Use these cases when changing the skill's naming guidance, evidence requirements, or completion
+criteria. Keep them out of ordinary Java task context.
 
 ## Run a case
 
@@ -31,10 +31,11 @@ Keep them out of ordinary Java task context.
 
 ## Cases
 
-| ID | Evidence boundary |
+| ID | Decision under test |
 | --- | --- |
 | 1 | A helper mutates state before an early return; a return-only check misses the mutation. |
 | 2 | A local search cannot establish compatibility for an unavailable external consumer. |
 | 3 | A style reference cannot establish the target class's author or release. |
 | 4 | The target release, rather than the installed compiler, determines API availability. |
 | 5 | Complete consumer evidence permits a small, behavior-preserving simplification. |
+| 6 | A request-time lookup and its imported nested type need clear names at the call site. |

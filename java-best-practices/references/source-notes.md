@@ -1,7 +1,7 @@
 # Sources and Interpretation
 
-Reviewed on 2026-11-03. Use these notes for attribution and source conflicts; apply the workflow
-in `SKILL.md` for coding tasks.
+Initial review on 2026-11-03. Naming sources checked on 2026-12-04.
+Use these notes for attribution and source conflicts. Follow the workflow in `SKILL.md` for coding.
 
 ## Source Scope
 
@@ -21,6 +21,10 @@ in `SKILL.md` for coding tasks.
 
 ## Interpretation Decisions
 
+- For naming questions, distinguish the sources. [google-java-format][formatter] handles layout.
+  [Google Java Style §5.2.2][class-names] specifies UpperCamelCase for classes and generally uses
+  nouns or noun phrases. [Alibaba's naming rule 10][alibaba-naming] discourages uncommon
+  abbreviations. Explain the choice of a specific business term using its meaning at the call site.
 - For declaration comments, follow [Alibaba's Code Comments rules 1 and 4][code-comments] and
   [Google section 7.3.4][javadoc-non-required]: describe classes and members with Javadoc, and place
   implementation comments inside methods. Threading and idempotency requirements belong in method
@@ -37,6 +41,9 @@ in `SKILL.md` for coding tasks.
 - The text-splitting guidance also uses the [String contract][string] and [Pattern API][pattern]
   for literal delimiters and trailing-empty-field handling.
 
+[formatter]: https://github.com/google/google-java-format#readme
+[class-names]: https://google.github.io/styleguide/javaguide.html#s5.2.2-class-names
+[alibaba-naming]: https://alibaba.github.io/Alibaba-Java-Coding-Guidelines/#naming-conventions
 [constants]: https://google.github.io/styleguide/javaguide.html#s5.2.4-constant-names
 [annotations]: https://google.github.io/styleguide/javaguide.html#s4.8.5.1-type-use-annotation-style
 [overloads]: https://google.github.io/styleguide/javaguide.html#s3.4.2.1-overloads-never-split

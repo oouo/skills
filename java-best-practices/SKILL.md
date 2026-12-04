@@ -3,7 +3,7 @@ name: java-best-practices
 description: >-
   Use when writing, modifying, debugging, or reviewing Java source or tests, or answering questions
   about Java behavior. Relevant .java files can establish the language when the request omits it.
-  Covers Google Java formatting, comments, JDK compatibility, and defensive coding.
+  Covers domain naming, Google Java formatting, comments, JDK compatibility, and defensive coding.
   Skip build-only tasks.
 ---
 
@@ -71,6 +71,17 @@ contracts (for example, decimal equality in a map key).
   read [Language features](references/java-contracts.md#language-features).
 - For failure signaling, exception handling, closing, unlocking, interruption, or logging,
   read [Resources and failures](references/java-contracts.md#resources-and-failures).
+
+### Choose names at the call site
+
+- Use the domain term for what the code actually does. When gifts rotate and each request selects
+  the active one, `GiftRotation` describes the rule. `GiftSchedule` can suggest a background job.
+- Read a shared type's name as callers see it in signatures and declarations. After a nested-type
+  import, `Map<Integer, Gift>` loses the enclosing class's context. If each value represents a
+  rotation configuration entry, `Map<Integer, RotationGiftConfig>` makes that role visible.
+  A nested type can stay with the class that owns it.
+- Keep short names when the surrounding code supplies the meaning, such as `gift` in a loop over
+  `activeGifts`. Add a qualifier when it distinguishes concepts the caller needs to tell apart.
 
 ### Structure and document Java code
 

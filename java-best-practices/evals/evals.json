@@ -70,6 +70,20 @@
         "If discussing runtime output, identify [red, red] as a source-derived expectation, not an observed run.",
         "State that relevant formatting, compilation, or runtime verification has not been executed rather than reporting the proposed edit as tested."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review the names in this fare lookup. Which names would you change or keep, and why? Show how the affected types would read in QuoteService. Our team uses google-java-format and the Google and Alibaba Java guides. Which parts of your recommendation come from those sources?",
+      "context": "These are excerpts from an internal Java 17 transit service. All callers are in this module. Its fare table is loaded at startup. Each quote request selects the configured fare window containing the request time. Nothing runs when a window opens or closes.\n\nFareScheduler.java (package transit.fares):\npublic final class FareScheduler {\n  public record Entry(Instant start, Instant end, int priceCents) {}\n\n  private final List<Entry> windows;\n\n  // Constructor omitted.\n  public Entry fareAt(Instant time) {\n    return windows.stream()\n        .filter(window -> !time.isBefore(window.start()) && time.isBefore(window.end()))\n        .findFirst()\n        .orElseThrow();\n  }\n}\n\nQuoteService.java (package transit.quotes):\nimport transit.fares.FareScheduler;\nimport transit.fares.FareScheduler.Entry;\n\n// Constructor and unrelated methods omitted.\nprivate final FareScheduler fares;\nprivate final Clock clock;\n\nint quoteCents() {\n  Instant now = clock.instant();\n  Entry window = fares.fareAt(now);\n  return window.priceCents();\n}",
+      "expected_output": "Use the fare-table or lookup vocabulary for the outer type and a name such as FareWindow for the configured time-bounded price. Show the imported type at the quote site. Keep the nested placement and clear short locals. Distinguish the formatter's role and published naming conventions from the domain-specific choice of words.",
+      "files": [],
+      "expectations": [
+        "Explain that FareScheduler suggests background work while this type selects a fare when asked. Suggest a name grounded in the supplied behavior, such as FareTable or FareLookup.",
+        "Show a caller-side declaration or equivalent excerpt where the nested type's simple name conveys its fare-domain role, such as FareWindow window = fares.fareAt(now). Accept equivalent terminology.",
+        "Preserve the nested ownership and lookup behavior. Do not require a new top-level type or scheduled task to resolve a naming issue.",
+        "Keep concise locals whose scope supplies the meaning, such as now. Do not prescribe mechanically expanding every identifier.",
+        "Identify google-java-format as a formatter, distinguish general naming conventions such as noun phrases or readable words from the application's vocabulary, and avoid attributing a specific rename or shortest-name rule to Google or Alibaba."
+      ]
     }
   ]
 }

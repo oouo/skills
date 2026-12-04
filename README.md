@@ -45,7 +45,7 @@ skills/
 | [`full-bleed-icon-creator`](full-bleed-icon-creator/) | Create validated opaque full-bleed module icon sources and PNG/SVG pairs. |
 | [`git-commit-push-zh`](git-commit-push-zh/) | Review changes, create Chinese commit messages, and optionally push or open a PR. |
 | [`github-trending-report`](github-trending-report/) | Produce daily or weekly GitHub Trending reports for console or Feishu. |
-| [`java-best-practices`](java-best-practices/) | Write and review Java with Google formatting, defensive coding, and project-compatible language features. |
+| [`java-best-practices`](java-best-practices/) | Write and review Java with clear domain names, Google formatting, defensive coding, and JDK-compatible features. |
 | [`session-cleanup`](session-cleanup/) | On explicit invocation, remove session intermediates and keep usable final deliverables. |
 | [`social-video-archiver`](social-video-archiver/) | Archive authorized Douyin image posts plus Douyin, Xiaohongshu, and YouTube videos. |
 | [`video-to-cover-brief`](video-to-cover-brief/) | Build source-frame-first Douyin covers with an approved original-illustration fallback, deterministic Chinese typography, and staged release QA. |
@@ -78,9 +78,10 @@ After installing or syncing `java-best-practices` through your usual client work
 
 - **Manual:** in Codex, use `$java-best-practices` or select it in the skill picker, followed by
   the task, for example: `Use $java-best-practices to review OrderService.java for concurrency bugs.`
-- **Automatic:** its description targets Java implementation, refactoring, tests, debugging,
-  and review. Relevant `.java` files can establish the language even when the request omits "Java".
-  Documentation-only or non-Java tasks fall outside that boundary.
+- **Automatic:** its description covers writing, debugging, and reviewing Java source or tests,
+  editing Java comments and Javadoc, and answering Java behavior questions. Relevant `.java`
+  files can establish the language even when the request omits "Java". Standalone documentation,
+  build-only tasks, and deployments are outside scope.
 - **Codex policy:** `agents/openai.yaml` explicitly allows implicit invocation. This permits
   model selection; it does not install a file watcher or guarantee activation on every Java edit.
 
