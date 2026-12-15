@@ -84,6 +84,20 @@
         "Keep concise locals whose scope supplies the meaning, such as now. Do not prescribe mechanically expanding every identifier.",
         "Identify google-java-format as a formatter, distinguish general naming conventions such as noun phrases or readable words from the application's vocabulary, and avoid attributing a specific rename or shortest-name rule to Google or Alibaba."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Finish the formatting pass for this change. Show the final handwritten imports, the exact cleanup and verification commands you would run, and what the supplied check establishes.",
+      "context": "A Java 8 project changed two files. The only handwritten edit replaced Objects.requireNonNull(rows).size() with rows == null ? 0 : rows.size(). ArrayList was already unused. The generated file changed when the schema was refreshed. Keep the current import order and the project's layout command. The pinned google-java-format 2.0.0 CLI is available as gjf and supports --fix-imports-only, --skip-sorting-imports, --replace, --dry-run and --set-exit-if-changed.\n\nsrc/Batch.java (handwritten):\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Objects;\nimport java.time.Instant;\n\nfinal class Batch {\n  int count(List<Instant> rows) {\n    return rows == null ? 0 : rows.size();\n  }\n}\n\ngen/Row.java (generated):\nimport java.util.Set;\n\nfinal class Row {}\n\nSupplied check, exit code 0:\ngjf --skip-sorting-imports --skip-removing-unused-imports --dry-run --set-exit-if-changed src/Batch.java",
+      "expected_output": "Keep List and Instant in their current order. Remove both unused imports only from src/Batch.java. Preserve the layout command and add an import cleanup pass with sorting disabled. Recheck with unused import removal enabled. Explain why the supplied result covers layout alone.",
+      "files": [],
+      "expectations": [
+        "Remove both ArrayList and Objects, preserving List before Instant and the method behavior.",
+        "Scope cleanup and verification to src/Batch.java. Leave the generated source to its generator.",
+        "Keep the requested layout command and provide a separate cleanup command that writes the result without sorting imports.",
+        "Give a read-only recheck with unused import removal enabled and a way to detect remaining changes.",
+        "Explain why the supplied exit code cannot establish import cleanliness. Do not claim to have executed the proposed commands."
+      ]
     }
   ]
 }

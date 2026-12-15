@@ -116,8 +116,15 @@ contracts (for example, decimal equality in a map key).
    scope. If no formatting task is configured, check build scripts and local tooling for an
    existing `google-java-format` CLI. Verify the actual executable with `--version` and `--help`.
 3. Let the formatter handle wrapping, two-space indentation, K&R braces, and the Google Style
-   100-column limit with its documented exceptions. Use its check mode when available.
-   Otherwise, compare its stdout with each selected file. Inspect the diff for unrelated edits.
+   100-column limit with its documented exceptions.
+4. Remove unused imports from each selected file, including those unused before the edit.
+   Use `--skip-removing-unused-imports` only when a separate step handles cleanup. If the
+   project formats layout separately, run `--fix-imports-only --skip-sorting-imports --replace`
+   with the verified CLI to preserve import order.
+5. Check both layout and unused imports. A layout-only check can pass with unused imports.
+   Recheck the import pass with removal enabled, using `--dry-run --set-exit-if-changed`
+   in place of `--replace` when supported. Otherwise compare stdout with each file.
+   Inspect the diff for unrelated edits.
 
 ### Verify and report
 

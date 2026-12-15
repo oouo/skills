@@ -39,3 +39,4 @@ criteria. Keep them out of ordinary Java task context.
 | 4 | The target release, rather than the installed compiler, determines API availability. |
 | 5 | Complete consumer evidence permits a small, behavior-preserving simplification. |
 | 6 | A request-time lookup and its imported nested type need clear names at the call site. |
+| 7 | A layout-only check passes while new and pre-existing unused imports remain. |
