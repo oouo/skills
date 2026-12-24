@@ -30,3 +30,6 @@ venv/
 
 # Logs
 *.log
+
+# Local skill-creator evaluation outputs
+/*-workspace/

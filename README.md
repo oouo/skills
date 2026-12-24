@@ -42,6 +42,7 @@ skills/
 | [`ai-learning-coach`](ai-learning-coach/) | Guide staged learning from goal alignment to evidence-based mastery checks. |
 | [`china-travel-planner`](china-travel-planner/) | Plan evidence-grounded China trips and render WeChat cards plus static H5 roadbooks. |
 | [`codebase-reader`](codebase-reader/) | Find the real entry, execution spine, and reading order of an unfamiliar codebase. |
+| [`fangzong-diet-coach`](fangzong-diet-coach/) | Apply Xiuxian's flexible eating ideas through source-aware meal adaptations and routine reviews. |
 | [`full-bleed-icon-creator`](full-bleed-icon-creator/) | Create validated opaque full-bleed module icon sources and PNG/SVG pairs. |
 | [`git-commit-push-zh`](git-commit-push-zh/) | Review changes, create Chinese commit messages, and optionally push or open a PR. |
 | [`github-trending-report`](github-trending-report/) | Produce daily or weekly GitHub Trending reports for console or Feishu. |
